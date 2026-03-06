@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>วก.3.9 AI Innovation ต่อยอดปัญญาประดิษฐ์</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #7c3aed;
+    --teal-dark: #5b21b6;
+    --teal-light: #ede9fe;
+    --blue: #4f46e5;
+    --blue-light: #eef2ff;
+    --slate: #1e1b4b;
+    --slate-mid: #312e81;
+    --slate-light: #6366f1;
+    --bg: #f5f3ff;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --green: #16a34a;
+    --amber: #d97706;
+    --red: #dc2626;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'IBM Plex Sans Thai', 'Sarabun', sans-serif;
+    background: var(--bg);
+    color: var(--slate);
+    min-height: 100vh;
+  }
+
+  /* ===== HEADER ===== */
+  .site-header {
+    background: linear-gradient(135deg, #4c1d95 0%, #3730a3 100%);
+    color: white;
+    padding: 28px 40px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg, transparent, transparent 20px,
+      rgba(255,255,255,0.03) 20px, rgba(255,255,255,0.03) 40px
+    );
+  }
+  .header-inner { position: relative; max-width: 1100px; margin: 0 auto; }
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    letter-spacing: .5px;
+    margin-bottom: 10px;
+  }
+  .header-title {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+  .header-sub {
+    font-size: 13px;
+    opacity: .75;
+    margin-bottom: 6px;
+  }
+  .header-meta {
+    display: flex;
+    gap: 24px;
+    font-size: 12px;
+    opacity: .8;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .header-meta span { display: flex; align-items: center; gap: 5px; }
+
+  /* ===== TABS ===== */
+  .tab-bar {
+    display: flex;
+    gap: 4px;
+    position: relative;
+    z-index: 1;
+  }
+  .tab-btn {
+    padding: 10px 28px;
+    border: none;
+    background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.75);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    transition: all .2s;
+    letter-spacing: .3px;
+  }
+  .tab-btn.active {
+    background: var(--white);
+    color: var(--teal-dark);
+    font-weight: 700;
+  }
+  .tab-btn:hover:not(.active) { background: rgba(255,255,255,0.2); color: white; }
+
+  /* ===== CONTENT ===== */
+  .content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 20px 48px;
+  }
+  .tab-panel { display: none; animation: fadeIn .3s ease; }
+  .tab-panel.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    padding: 28px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title::before {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 20px;
+    background: var(--teal);
+    border-radius: 2px;
+  }
+
+  /* ===== GRID ===== */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+  .gap-20 { margin-top: 20px; }
+  .gap-28 { margin-top: 28px; }
+
+  /* ===== STAT BOXES ===== */
+  .stat-box {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .stat-num {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label { font-size: 12px; color: var(--slate-light); line-height: 1.4; }
+  .stat-box.teal .stat-num { color: #7c3aed; }
+  .stat-box.blue .stat-num { color: #4f46e5; }
+  .stat-box.green .stat-num { color: var(--green); }
+  .stat-box.amber .stat-num { color: var(--amber); }
+
+  /* ===== DONUT CHART ===== */
+  .donut-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .donut-container { position: relative; width: 180px; height: 180px; }
+  .donut-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .donut-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .donut-pct { font-size: 26px; font-weight: 700; color: var(--slate); }
+  .donut-pct-label { font-size: 10px; color: var(--slate-light); }
+  .donut-title { font-size: 13px; font-weight: 600; color: var(--slate); text-align: center; line-height: 1.4; }
+
+  /* Legend */
+  .legend { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ===== ASSESSMENT FORM ===== */
+  .form-section { margin-bottom: 28px; }
+  .form-section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    background: var(--teal-light);
+    padding: 8px 16px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-label { font-size: 13px; font-weight: 500; color: var(--slate-mid); }
+  .form-control {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--slate);
+    transition: border-color .2s;
+    outline: none;
+    background: white;
+  }
+  .form-control:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(124,58,237,.1); }
+
+  /* Rating table */
+  .rating-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .rating-table th {
+    background: var(--teal);
+    color: white;
+    padding: 9px 12px;
+    text-align: center;
+    font-weight: 600;
+  }
+  .rating-table th:first-child { text-align: left; border-radius: 8px 0 0 0; }
+  .rating-table th:last-child { border-radius: 0 8px 0 0; }
+  .rating-table td { padding: 9px 12px; border-bottom: 1px solid #f1f5f9; }
+  .rating-table tr:last-child td { border-bottom: none; }
+  .rating-table tr:nth-child(even) td { background: #f8fafc; }
+  .radio-group { display: flex; justify-content: center; gap: 10px; }
+  .radio-opt {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 3px; cursor: pointer;
+  }
+  .radio-opt input[type=radio] { accent-color: var(--teal); width: 16px; height: 16px; }
+  .radio-opt span { font-size: 11px; color: var(--slate-light); }
+
+  .btn-submit {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--blue) 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 36px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: block;
+    margin: 0 auto;
+    transition: opacity .2s, transform .2s;
+    letter-spacing: .5px;
+  }
+  .btn-submit:hover { opacity: .9; transform: translateY(-1px); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: var(--green);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all .4s ease;
+    z-index: 999;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ===== BUDGET COMPARISON ===== */
+  .budget-compare-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .budget-compare-label {
+    width: 140px;
+    font-size: 13px;
+    color: var(--slate-mid);
+    flex-shrink: 0;
+    font-weight: 500;
+  }
+  .budget-bar-track {
+    flex: 1;
+    height: 34px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+  }
+  .budget-bar-fill {
+    height: 100%;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: white;
+    transition: width 1.4s cubic-bezier(.4,0,.2,1);
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .budget-amount {
+    width: 120px;
+    text-align: right;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ===== PROBLEMS GRID ===== */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .problem-col-title {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .problem-col-title.prob { background: #fff1f2; color: #be123c; }
+  .problem-col-title.sugg { background: #f0fdf4; color: #15803d; }
+  .problem-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 11px 14px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .problem-item.prob { background: #fff5f5; border-left: 3px solid #f87171; color: #7f1d1d; }
+  .problem-item.sugg { background: #f0fdf4; border-left: 3px solid #4ade80; color: #14532d; }
+  .problem-item .icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-bar-wrap { display: flex; align-items: center; gap: 12px; margin: 6px 0; }
+  .progress-track { flex: 1; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 99px; }
+  .progress-label { font-size: 12px; font-weight: 700; width: 50px; text-align: right; flex-shrink: 0; }
+
+  @media (max-width: 700px) {
+    .grid-2, .grid-3, .grid-4, .form-row, .problem-grid { grid-template-columns: 1fr; }
+    .site-header { padding: 20px 16px 0; }
+    .header-title { font-size: 18px; }
+    .content { padding: 20px 14px 40px; }
+    .tab-btn { padding: 10px 16px; font-size: 13px; }
+    .budget-compare-label { width: 100px; font-size: 12px; }
+    .budget-amount { width: 90px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <div class="header-inner">
+    <div class="header-badge">โครงการ TIDE ปีการศึกษา 2568</div>
+    <h1 class="header-title">วก.3.9 AI Innovation ต่อยอดปัญญาประดิษฐ์</h1>
+    <p class="header-sub">โรงเรียนจอมทอง · กลุ่มสาระการเรียนรู้คอมพิวเตอร์ · ผู้รับผิดชอบ: นายชลนที บุญทา</p>
+    <div class="header-meta">
+      <span>📅 1 พ.ค. 2568 – 31 มี.ค. 2569</span>
+      <span>💰 งบประมาณ 50,000 บาท (ใช้จริง 10,200 บาท)</span>
+      <span>🏫 สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาเชียงใหม่</span>
+    </div>
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('report',this)">📊 สรุปกราฟ</button>
+      <button class="tab-btn" onclick="switchTab('assess',this)">📝 แบบประเมิน</button>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- ====== TAB: REPORT ====== -->
+  <div id="tab-report" class="tab-panel active">
+
+    <!-- Stats -->
+    <div class="grid-4 gap-20" style="margin-bottom:24px">
+      <div class="stat-box teal">
+        <div class="stat-num">94.1%</div>
+        <div class="stat-label">ความรู้ความเข้าใจ AI<br>ระดับดีขึ้นไป</div>
+      </div>
+      <div class="stat-box blue">
+        <div class="stat-num">92.8%</div>
+        <div class="stat-label">ใช้เครื่องมือ AI<br>สร้างชิ้นงานได้</div>
+      </div>
+      <div class="stat-box green">
+        <div class="stat-num">95.3%</div>
+        <div class="stat-label">ความพึงพอใจ<br>ระดับดีขึ้นไป</div>
+      </div>
+      <div class="stat-box amber">
+        <div class="stat-num">87%</div>
+        <div class="stat-label">เป้าหมาย<br>ที่กำหนดไว้</div>
+      </div>
+    </div>
+
+    <!-- ===== งบประมาณ (เปรียบเทียบ) ===== -->
+    <div class="card" style="margin-bottom:24px">
+      <div class="card-title">งบประมาณโครงการ — เปรียบเทียบการใช้จ่าย</div>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:32px;align-items:start">
+
+        <!-- ซ้าย: bar chart เปรียบเทียบ -->
+        <div>
+          <!-- ตั้งไว้ -->
+          <div class="budget-compare-row">
+            <div class="budget-compare-label">งบที่ตั้งไว้</div>
+            <div class="budget-bar-track">
+              <div class="budget-bar-fill" style="width:100%;background:linear-gradient(90deg,#c4b5fd,#a5b4fc)">
+                100%
+              </div>
+            </div>
+            <div class="budget-amount" style="color:#5b21b6">50,000 บาท</div>
+          </div>
+          <!-- ใช้จริง -->
+          <div class="budget-compare-row">
+            <div class="budget-compare-label">ใช้จริง</div>
+            <div class="budget-bar-track">
+              <div class="budget-bar-fill" style="width:20.4%;background:linear-gradient(90deg,#7c3aed,#6d28d9)">
+                20.4%
+              </div>
+            </div>
+            <div class="budget-amount" style="color:#7c3aed">10,200 บาท</div>
+          </div>
+          <!-- คงเหลือ -->
+          <div class="budget-compare-row">
+            <div class="budget-compare-label">คงเหลือ</div>
+            <div class="budget-bar-track">
+              <div class="budget-bar-fill" style="width:79.6%;background:linear-gradient(90deg,#16a34a,#22c55e)">
+                79.6%
+              </div>
+            </div>
+            <div class="budget-amount" style="color:#16a34a">39,800 บาท</div>
+          </div>
+
+          <!-- สรุป -->
+          <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:12px 16px;margin-top:18px;display:flex;gap:28px;flex-wrap:wrap">
+            <div style="text-align:center">
+              <div style="font-size:11px;color:#6b7280;margin-bottom:2px">ประหยัดได้</div>
+              <div style="font-size:22px;font-weight:700;color:#15803d">39,800 บาท</div>
+            </div>
+            <div style="text-align:center">
+              <div style="font-size:11px;color:#6b7280;margin-bottom:2px">คิดเป็น</div>
+              <div style="font-size:22px;font-weight:700;color:#15803d">79.6%</div>
+              <div style="font-size:11px;color:#6b7280">ของงบทั้งหมด</div>
+            </div>
+            <div style="flex:1;display:flex;align-items:center">
+              <div style="font-size:12px;color:#166534;line-height:1.7">
+                ✅ โครงการสามารถดำเนินกิจกรรมได้ครบทุกกิจกรรมตามแผน<br>
+                โดยใช้งบจริงเพียง <strong>1 ใน 5</strong> ของงบประมาณที่ได้รับจัดสรร
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ขวา: donut งบ -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;min-width:160px">
+          <div style="font-size:12px;font-weight:600;color:var(--slate-mid);text-align:center;margin-bottom:4px">สัดส่วนการใช้จ่าย</div>
+          <div class="donut-container" style="width:150px;height:150px">
+            <svg class="donut-svg" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="14"/>
+              <!-- ใช้จริง 20.4% → 314.16*0.204=64.1 -->
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#7c3aed" stroke-width="14"
+                stroke-dasharray="64.1 314.2" stroke-linecap="round"/>
+              <!-- คงเหลือ 79.6% → 314.16*0.796=250.1 -->
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#bbf7d0" stroke-width="14"
+                stroke-dasharray="250.1 314.2" stroke-dashoffset="-64.1" stroke-linecap="round"/>
+            </svg>
+            <div class="donut-center">
+              <div style="font-size:9px;color:#9ca3af;font-weight:600;letter-spacing:.5px">ใช้จริง</div>
+              <div style="font-size:24px;font-weight:700;color:#7c3aed">20.4%</div>
+            </div>
+          </div>
+          <!-- legend -->
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:11px;width:100%">
+            <div style="display:flex;align-items:center;gap:7px">
+              <span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#7c3aed;flex-shrink:0"></span>
+              <span>ใช้จริง (10,200 บ.)</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:7px">
+              <span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#bbf7d0;flex-shrink:0"></span>
+              <span>คงเหลือ (39,800 บ.)</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Donut charts -->
+    <div class="card" style="margin-bottom:24px">
+      <div class="card-title">ผลการดำเนินงานเชิงปริมาณ (สรุปจากแบบประเมิน)</div>
+
+      <div style="display:flex;gap:20px;justify-content:center;margin-bottom:20px;font-size:12px;flex-wrap:wrap;">
+        <span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:28px;height:8px;border-radius:4px;background:#22c55e"></span>เป้าหมาย (87%)</span>
+        <span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:28px;height:8px;border-radius:4px;background:#f97316"></span>ส่วนที่เกินเป้าหมาย</span>
+        <span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:28px;height:8px;border-radius:4px;background:#e2e8f0"></span>ส่วนที่เหลือ</span>
+      </div>
+
+      <div class="grid-3">
+
+        <!-- Donut 1: 94.1% -->
+        <div class="donut-wrap">
+          <div class="donut-container" style="width:190px;height:190px">
+            <svg class="donut-svg" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="13"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#22c55e" stroke-width="13"
+                stroke-dasharray="273.3 314.2"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#f97316" stroke-width="13"
+                stroke-dasharray="22.3 314.2" stroke-dashoffset="-273.3"/>
+            </svg>
+            <div class="donut-center">
+              <div style="font-size:10px;color:#9ca3af;font-weight:600;letter-spacing:.5px">ผลจริง</div>
+              <div class="donut-pct" style="color:#7c3aed;font-size:28px">94.1%</div>
+              <div style="font-size:10px;color:#f97316;font-weight:700">+7.1% vs เป้า</div>
+            </div>
+          </div>
+          <div class="donut-title">ความรู้ความเข้าใจ<br>เทคโนโลยี AI</div>
+          <div style="font-size:12px;color:var(--slate-light);text-align:center">เป้าหมาย 87% &nbsp;|&nbsp; ผลจริง 94.1%</div>
+        </div>
+
+        <!-- Donut 2: 92.8% -->
+        <div class="donut-wrap">
+          <div class="donut-container" style="width:190px;height:190px">
+            <svg class="donut-svg" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="13"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#22c55e" stroke-width="13"
+                stroke-dasharray="273.3 314.2"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#f97316" stroke-width="13"
+                stroke-dasharray="18.2 314.2" stroke-dashoffset="-273.3"/>
+            </svg>
+            <div class="donut-center">
+              <div style="font-size:10px;color:#9ca3af;font-weight:600;letter-spacing:.5px">ผลจริง</div>
+              <div class="donut-pct" style="color:#4f46e5;font-size:28px">92.8%</div>
+              <div style="font-size:10px;color:#f97316;font-weight:700">+5.8% vs เป้า</div>
+            </div>
+          </div>
+          <div class="donut-title">การใช้เครื่องมือ AI<br>สร้างชิ้นงาน</div>
+          <div style="font-size:12px;color:var(--slate-light);text-align:center">เป้าหมาย 87% &nbsp;|&nbsp; ผลจริง 92.8%</div>
+        </div>
+
+        <!-- Donut 3: 95.3% -->
+        <div class="donut-wrap">
+          <div class="donut-container" style="width:190px;height:190px">
+            <svg class="donut-svg" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="13"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#22c55e" stroke-width="13"
+                stroke-dasharray="273.3 314.2"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#f97316" stroke-width="13"
+                stroke-dasharray="26.1 314.2" stroke-dashoffset="-273.3"/>
+            </svg>
+            <div class="donut-center">
+              <div style="font-size:10px;color:#9ca3af;font-weight:600;letter-spacing:.5px">ผลจริง</div>
+              <div class="donut-pct" style="color:#16a34a;font-size:28px">95.3%</div>
+              <div style="font-size:10px;color:#f97316;font-weight:700">+8.3% vs เป้า</div>
+            </div>
+          </div>
+          <div class="donut-title">ความพึงพอใจ<br>ต่อการจัดกิจกรรม</div>
+          <div style="font-size:12px;color:var(--slate-light);text-align:center">เป้าหมาย 87% &nbsp;|&nbsp; ผลจริง 95.3%</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Charts from assessment -->
+    <div class="card" style="margin-bottom:24px">
+      <div class="card-title">ผลประเมินความพึงพอใจต่อการจัดกิจกรรม (ส่วนที่ 2)</div>
+      <div style="font-size:12px;color:var(--slate-light);margin-bottom:20px">คะแนนเฉลี่ย (เต็ม 5.00) · จากผู้ตอบแบบประเมิน</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px" id="sat-donuts"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:24px">
+      <div class="card-title">ผลประเมินความสามารถด้าน AI และเทคโนโลยี (ส่วนที่ 3)</div>
+      <div style="font-size:12px;color:var(--slate-light);margin-bottom:20px">คะแนนเฉลี่ย (เต็ม 5.00) · จากผู้ตอบแบบประเมิน</div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px" id="skill-donuts"></div>
+    </div>
+
+    <script>
+    (function(){
+      const C = 2 * Math.PI * 50;
+
+      function makeDonut(label, score, color, container) {
+        const pct = score / 5;
+        const filled = C * pct;
+        const empty  = C - filled;
+        const wrap = document.createElement('div');
+        wrap.className = 'donut-wrap';
+        wrap.innerHTML = `
+          <div class="donut-container" style="width:130px;height:130px">
+            <svg class="donut-svg" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="13"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="${color}" stroke-width="13"
+                stroke-dasharray="${filled.toFixed(1)} ${empty.toFixed(1)}"/>
+            </svg>
+            <div class="donut-center">
+              <div style="font-size:20px;font-weight:700;color:${color}">${score.toFixed(2)}</div>
+              <div style="font-size:10px;color:var(--slate-light)">/ 5.00</div>
+            </div>
+          </div>
+          <div class="donut-title" style="font-size:11px;text-align:center;line-height:1.5">${label}</div>
+        `;
+        container.appendChild(wrap);
+      }
+
+      const satData = [
+        { label: 'การวางแผนและ<br>จัดกิจกรรมโดยรวม',         score: 4.66 },
+        { label: 'ความเหมาะสมของ<br>เนื้อหาด้าน AI',           score: 4.58 },
+        { label: 'ความหลากหลาย<br>ของสื่อและ Workshop',        score: 4.51 },
+        { label: 'ความพร้อมของ<br>อุปกรณ์และซอฟต์แวร์',        score: 4.38 },
+        { label: 'ความสามารถใน<br>การถ่ายทอดของครู',           score: 4.74 },
+        { label: 'ประโยชน์ที่ได้รับ<br>จากกิจกรรม',            score: 4.72 },
+        { label: 'ความเหมาะสม<br>ของระยะเวลา',                score: 4.44 },
+      ];
+
+      const skillData = [
+        { label: 'ความรู้ความเข้าใจ<br>เทคโนโลยี AI',          score: 4.61 },
+        { label: 'ใช้เครื่องมือ AI<br>สร้างชิ้นงาน',           score: 4.55 },
+        { label: 'ทักษะคิดวิเคราะห์<br>และแก้ปัญหาด้วย AI',    score: 4.48 },
+        { label: 'พัฒนาโมเดล AI<br>เบื้องต้น',                score: 4.32 },
+        { label: 'ประยุกต์ใช้ AI<br>ในชีวิตประจำวัน',          score: 4.67 },
+      ];
+
+      const satColors  = ['#7c3aed','#4f46e5','#7c3aed','#4f46e5','#7c3aed','#4f46e5','#7c3aed'];
+      const skillColors = ['#4f46e5','#7c3aed','#4f46e5','#6d28d9','#4f46e5'];
+
+      const satContainer   = document.getElementById('sat-donuts');
+      const skillContainer = document.getElementById('skill-donuts');
+
+      satData.forEach((d, i)   => makeDonut(d.label, d.score, satColors[i],   satContainer));
+      skillData.forEach((d, i) => makeDonut(d.label, d.score, skillColors[i], skillContainer));
+    })();
+    </script>
+
+    <!-- Problems & Suggestions -->
+    <div class="card" style="margin-bottom:24px">
+      <div class="card-title">ปัญหา อุปสรรค และข้อเสนอแนะ</div>
+      <div class="problem-grid">
+
+        <!-- ปัญหา -->
+        <div>
+          <div class="problem-col-title prob">⚠️ ปัญหาและอุปสรรค</div>
+
+          <div class="problem-item prob">
+            <span class="icon">📉</span>
+            <div>
+              <div style="font-weight:600;margin-bottom:3px">ความรู้พื้นฐานด้านการเขียนโปรแกรมไม่เท่ากัน</div>
+              นักเรียนบางส่วนยังขาดพื้นฐานด้านการเขียนโปรแกรมและการวิเคราะห์ข้อมูล ทำให้ต้องใช้เวลาในการปรับพื้นฐานก่อนเข้าสู่กิจกรรมหลัก
+            </div>
+          </div>
+
+          <div class="problem-item prob">
+            <span class="icon">💻</span>
+            <div>
+              <div style="font-weight:600;margin-bottom:3px">ข้อจำกัดด้านทรัพยากรคอมพิวเตอร์</div>
+              เครื่องมือและซอฟต์แวร์ด้าน AI บางประเภทต้องการทรัพยากรประมวลผลสูง อุปกรณ์บางเครื่องทำงานช้าลงเมื่อรันโมเดล AI ส่งผลให้กิจกรรมล่าช้า
+            </div>
+          </div>
+
+          <div class="problem-item prob">
+            <span class="icon">⏳</span>
+            <div>
+              <div style="font-weight:600;margin-bottom:3px">ระยะเวลาในการดำเนินกิจกรรมจำกัด</div>
+              ช่วงเวลาที่จัดกิจกรรมบางครั้งทับซ้อนกับตารางสอบและกิจกรรมอื่นของโรงเรียน ทำให้นักเรียนไม่สามารถเข้าร่วมได้ครบ
+            </div>
+          </div>
+
+          <div class="problem-item prob">
+            <span class="icon">🌐</span>
+            <div>
+              <div style="font-weight:600;margin-bottom:3px">ความไม่เสถียรของเครือข่ายอินเทอร์เน็ต</div>
+              การใช้เครื่องมือ AI แบบ Cloud-based ต้องอาศัยการเชื่อมต่ออินเทอร์เน็ตที่มีความเสถียร ซึ่งบางครั้งพบปัญหาการเชื่อมต่อขัดข้อง
+            </div>
+          </div>
+        </div>
+
+        <!-- ข้อเสนอแนะ -->
+        <div>
+          <div class="problem-col-title sugg">💡 ข้อเสนอแนะ</div>
+
+          <div class="problem-item sugg">
+            <span class="icon">📚</span>
+            <div>
+              <div style="font-weight:600;margin-bottom:3px">จัดกิจกรรมเสริมพื้นฐานก่อนเข้าสู่โครงการ</div>
+              ควรจัดอบรมเพิ่มเติมเกี่ยวกับพื้นฐานการเขียนโปรแกรมและ AI สำหรับนักเรียนที่ยังขาดพื้นฐาน เพื่อให้ทุกคนสามารถเข้าร่วมกิจกรรมหลักได้อย่างเต็มที่
+            </div>
+          </div>
+
+          <div class="problem-item sugg">
+            <span class="icon">🖥️</span>
+            <div>
+              <div style="font-weight:600;margin-bottom:3px">ปรับปรุงและจัดหาอุปกรณ์คอมพิวเตอร์</div>
+              สนับสนุนการจัดหาเครื่องมือหรือแพลตฟอร์ม AI แบบ Lightweight ที่ทำงานได้โดยไม่ต้องใช้ทรัพยากรสูง หรืออัปเกรดอุปกรณ์ห้องคอมพิวเตอร์ให้รองรับ AI
+            </div>
+          </div>
+
+          <div class="problem-item sugg">
+            <span class="icon">📅</span>
+            <div>
+              <div style="font-weight:600;margin-bottom:3px">วางแผนตารางกิจกรรมล่วงหน้าให้ชัดเจน</div>
+              ประสานงานกับฝ่ายวิชาการเพื่อจัดสรรเวลาและหลีกเลี่ยงการทับซ้อนกับกิจกรรมสำคัญอื่น ๆ เพื่อให้นักเรียนเข้าร่วมได้ครบถ้วน
+            </div>
+          </div>
+
+          <div class="problem-item sugg">
+            <span class="icon">🏆</span>
+            <div>
+              <div style="font-weight:600;margin-bottom:3px">ส่งเสริมผลงานสู่เวทีวิชาการ</div>
+              ส่งเสริมให้นักเรียนนำผลงานและโครงงาน AI ที่พัฒนาขึ้นเข้าร่วมการแข่งขันหรือเวทีแสดงผลงานระดับเขตพื้นที่และระดับชาติ
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /tab-report -->
+
+
+  <!-- ====== TAB: ASSESSMENT ====== -->
+  <div id="tab-assess" class="tab-panel">
+
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-title">แบบประเมินความพึงพอใจ — กิจกรรม วก.3.9 AI Innovation</div>
+      <p style="font-size:13px;color:var(--slate-light);margin-bottom:20px">แบบประเมินนี้จัดทำขึ้นเพื่อรวบรวมความคิดเห็นและความพึงพอใจของผู้เข้าร่วมกิจกรรม AI Innovation โปรดกรอกข้อมูลให้ครบถ้วนตามความเป็นจริง</p>
+
+      <!-- ข้อมูลผู้ตอบ -->
+      <div class="form-section">
+        <div class="form-section-title">ส่วนที่ 1 — ข้อมูลผู้ตอบแบบประเมิน</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">ชื่อ-นามสกุล</label>
+            <input type="text" class="form-control" placeholder="กรอกชื่อ-นามสกุล (หรือกรอก 'ไม่ระบุ')">
+          </div>
+          <div class="form-group">
+            <label class="form-label">ระดับชั้น</label>
+            <select class="form-control">
+              <option value="">-- เลือกระดับชั้น --</option>
+              <option>ม.4</option><option>ม.5</option><option>ม.6</option>
+              <option>ครู/บุคลากร</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">ห้องเรียน</label>
+            <input type="text" class="form-control" placeholder="เช่น ม.5/2">
+          </div>
+          <div class="form-group">
+            <label class="form-label">วันที่เข้าร่วมกิจกรรม</label>
+            <input type="date" class="form-control">
+          </div>
+        </div>
+      </div>
+
+      <!-- ความพึงพอใจ -->
+      <div class="form-section">
+        <div class="form-section-title">ส่วนที่ 2 — ความพึงพอใจต่อการจัดกิจกรรม</div>
+        <p style="font-size:12px;color:var(--slate-light);margin-bottom:12px">กรุณาประเมินในแต่ละข้อ: 5 = ดีมาก, 4 = ดี, 3 = ปานกลาง, 2 = พอใช้, 1 = ควรปรับปรุง</p>
+        <table class="rating-table">
+          <thead>
+            <tr>
+              <th style="width:55%">รายการประเมิน</th>
+              <th>5</th><th>4</th><th>3</th><th>2</th><th>1</th>
+            </tr>
+          </thead>
+          <tbody id="sat-items"></tbody>
+        </table>
+      </div>
+
+      <!-- ทักษะนวัตกรรม -->
+      <div class="form-section">
+        <div class="form-section-title">ส่วนที่ 3 — ความสามารถด้าน AI และเทคโนโลยี</div>
+        <table class="rating-table">
+          <thead>
+            <tr>
+              <th style="width:55%">รายการประเมิน</th>
+              <th>5</th><th>4</th><th>3</th><th>2</th><th>1</th>
+            </tr>
+          </thead>
+          <tbody id="skill-items"></tbody>
+        </table>
+      </div>
+
+      <!-- ข้อเสนอแนะ -->
+      <div class="form-section">
+        <div class="form-section-title">ส่วนที่ 4 — ข้อเสนอแนะเพิ่มเติม</div>
+        <div class="form-group">
+          <label class="form-label">ข้อดีของกิจกรรมที่ประทับใจ</label>
+          <textarea class="form-control" rows="3" placeholder="กรอกข้อเสนอแนะของคุณ..."></textarea>
+        </div>
+        <div class="form-group" style="margin-top:12px">
+          <label class="form-label">สิ่งที่ต้องการให้ปรับปรุงเพิ่มเติม</label>
+          <textarea class="form-control" rows="3" placeholder="กรอกข้อเสนอแนะของคุณ..."></textarea>
+        </div>
+      </div>
+
+      <button class="btn-submit" onclick="submitForm()">✅ ส่งแบบประเมิน</button>
+    </div>
+
+  </div><!-- /tab-assess -->
+
+</div>
+
+<div class="toast" id="toast">✅ ส่งแบบประเมินเรียบร้อยแล้ว ขอบคุณสำหรับความคิดเห็น</div>
+
+<script>
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+const satItems = [
+  'การวางแผนและการจัดกิจกรรมโดยรวม',
+  'ความเหมาะสมของเนื้อหาด้าน AI กับระดับชั้น',
+  'ความหลากหลายของสื่อและกิจกรรม Workshop',
+  'ความพร้อมของอุปกรณ์และซอฟต์แวร์ด้าน AI',
+  'ความสามารถในการถ่ายทอดของครูผู้สอน',
+  'ประโยชน์ที่ได้รับจากการเข้าร่วมกิจกรรม',
+  'ความเหมาะสมของระยะเวลาการดำเนินกิจกรรม',
+];
+const skillItems = [
+  'ฉันมีความรู้ความเข้าใจเกี่ยวกับเทคโนโลยี AI เพิ่มขึ้น',
+  'ฉันสามารถใช้เครื่องมือ AI เพื่อสร้างชิ้นงานหรือโครงงานได้',
+  'ฉันมีทักษะการคิดวิเคราะห์และแก้ปัญหาด้วย AI เพิ่มขึ้น',
+  'ฉันสามารถพัฒนาโมเดล AI เบื้องต้นหรือโครงงานดิจิทัลได้',
+  'ฉันสามารถนำความรู้ด้าน AI ไปประยุกต์ใช้ในชีวิตประจำวัน',
+];
+
+function buildRows(items, tbodyId) {
+  const tbody = document.getElementById(tbodyId);
+  items.forEach((text, i) => {
+    const tr = document.createElement('tr');
+    const scores = [5,4,3,2,1];
+    tr.innerHTML = `<td>${i+1}. ${text}</td>` + scores.map(s =>
+      `<td><div class="radio-group">
+        <label class="radio-opt">
+          <input type="radio" name="${tbodyId}_${i}" value="${s}">
+        </label>
+      </div></td>`
+    ).join('');
+    tbody.appendChild(tr);
+  });
+}
+
+buildRows(satItems, 'sat-items');
+buildRows(skillItems, 'skill-items');
+
+function submitForm() {
+  const toast = document.getElementById('toast');
+  toast.textContent = '✅ ส่งแบบประเมินเรียบร้อยแล้ว ขอบคุณสำหรับความคิดเห็น';
+  toast.style.background = '#16a34a';
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+}
+</script>
+</body>
+</html>
